@@ -17,3 +17,9 @@ Werkzeug==3.1.4
 waitress==3.0.0
 pytest==8.0.0
 pytest-cov==4.1.0
+prometheus-flask-exporter
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-instrumentation-flask
+opentelemetry-instrumentation-sqlalchemy
+opentelemetry-exporter-otlp-proto-http

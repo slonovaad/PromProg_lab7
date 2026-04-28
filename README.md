@@ -1,4 +1,4 @@
-# ИПР. Лабораторная работа №6
+# ИПР. Лабораторная работа №7
 Слонова Анна, М8О-101БВ-25
 
 ## Описание приложения
@@ -16,7 +16,60 @@ ToDo List приложение с бэкендом на Python (Flask), фрон
 - [Бэкенд](https://hub.docker.com/repository/docker/annsln/todo-app-backend)
 - [Фронтенд](https://hub.docker.com/repository/docker/annsln/todo-app-frontend/general)
 
+## Observability
+
+- **Prometheus**
+- **Grafana**
+- **Grafana Tempo**
+
+Метрики бэкенда:
+- `flask_http_request_total` - счётчик HTTP запросов
+- `flask_http_request_duration_seconds` - длительность запросов
+- `todos_created_total` - создано задач
+- `todos_deleted_total` - удалено задач
+- `todos_completed_total` - выполнено задач
+
+## Скриншоты
+- docs/screenshots/lab7/prometheus-tagrets.png - targets в prometheus
+- grafana-metrics-1.png - grafana метрики бэкенда часть 1
+- grafana-metrics-2.png - grafana метрики бэкенда часть 2
+- grafana-traces-1.png - трейсы часть 1
+- grafana-traces-2.png - трейсы часть 2
+
 ## Инструкции к запуску
+### Запуск через Docker Compose
+**Создание ```.env``` файла**
+
+По примеру из ```.env.example```
+
+**Запуск**
+
+```docker compose up -d```
+
+**Проверка метрик**
+- Бэкенд API: http://localhost:5000/api/health
+- Метрики: http://localhost:5000/metrics
+- Prometheus: http://localhost:9090/targets
+- Grafana: http://localhost:3001 (admin/admin)
+- Tempo: http://localhost:3200
+
+**Создание тестового трафика**
+
+```
+curl -X POST http://localhost:5000/api/todos \
+  -H "Content-Type: application/json" \
+  -d '{"title": "test 1"}'
+
+curl -X POST http://localhost:5000/api/todos \
+  -H "Content-Type: application/json" \
+  -d '{"title": "test 2"}'
+
+curl http://localhost:5000/api/todos
+curl http://localhost:5000/api/health
+```
+
+
+### Запуск в Kubernetes
 **Создание infra/helm/postgresql/values-prod.yaml:**
 
 ```
